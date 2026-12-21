@@ -2,6 +2,23 @@ import { useState } from 'react';
 
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>;
 
+const Statistics = ({ good, neutral, bad }) => {
+    const all = good + neutral + bad;
+    const average = (good - bad) / all;
+    const positive = 100 * (good / all);
+
+    return (
+        <div>
+            <p>good {good}</p>
+            <p>neutral {neutral}</p>
+            <p>bad {bad}</p>
+            <p>all {all}</p>
+            <p>average {average}</p>
+            <p>positive {positive}%</p>
+        </div>
+    );
+};
+
 const App = () => {
     // save clicks of each button to its own state
     const [good, setGood] = useState(0);
@@ -15,14 +32,7 @@ const App = () => {
             <Button onClick={() => setNeutral(neutral + 1)} text="neutral" />
             <Button onClick={() => setBad(bad + 1)} text="bad" />
             <h1>statistics</h1>
-            <div>
-                <p>good {good}</p>
-                <p>neutral {neutral}</p>
-                <p>bad {bad}</p>
-                <p>all {good + neutral + bad}</p>
-                <p>average {(good - bad) / (good + neutral + bad)}</p>
-                <p>positive {100 * (good / (good + neutral + bad))}%</p>
-            </div>
+            <Statistics good={good} neutral={neutral} bad={bad} />
         </div>
     );
 };
