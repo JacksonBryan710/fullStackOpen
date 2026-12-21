@@ -4,9 +4,10 @@ const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>;
 
 const StaticticLine = ({ text, value }) => {
     return (
-        <p>
-            {text} {value}
-        </p>
+        <tr>
+            <td>{text}</td>
+            <td>{value}</td>
+        </tr>
     );
 };
 
@@ -19,14 +20,16 @@ const Statistics = ({ good, neutral, bad }) => {
         return <p>No feedback given</p>;
     }
     return (
-        <div>
-            <StaticticLine text="good" value={good} />
-            <StaticticLine text="neutral" value={neutral} />
-            <StaticticLine text="bad" value={bad} />
-            <StaticticLine text="all" value={all} />
-            <StaticticLine text="average" value={average} />
-            <StaticticLine text="positive" value={positive + '%'} />
-        </div>
+        <table>
+            <tbody>
+                <StaticticLine text="good" value={good} />
+                <StaticticLine text="neutral" value={neutral} />
+                <StaticticLine text="bad" value={bad} />
+                <StaticticLine text="all" value={all} />
+                <StaticticLine text="average" value={average.toFixed(1)} />
+                <StaticticLine text="positive" value={positive.toFixed(1) + ' %'} />
+            </tbody>
+        </table>
     );
 };
 
