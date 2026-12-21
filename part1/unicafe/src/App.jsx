@@ -2,6 +2,14 @@ import { useState } from 'react';
 
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>;
 
+const StaticticLine = ({ text, value }) => {
+    return (
+        <p>
+            {text} {value}
+        </p>
+    );
+};
+
 const Statistics = ({ good, neutral, bad }) => {
     const all = good + neutral + bad;
     const average = (good - bad) / all;
@@ -12,12 +20,12 @@ const Statistics = ({ good, neutral, bad }) => {
     }
     return (
         <div>
-            <p>good {good}</p>
-            <p>neutral {neutral}</p>
-            <p>bad {bad}</p>
-            <p>all {all}</p>
-            <p>average {average}</p>
-            <p>positive {positive}%</p>
+            <StaticticLine text="good" value={good} />
+            <StaticticLine text="neutral" value={neutral} />
+            <StaticticLine text="bad" value={bad} />
+            <StaticticLine text="all" value={all} />
+            <StaticticLine text="average" value={average} />
+            <StaticticLine text="positive" value={positive + '%'} />
         </div>
     );
 };
