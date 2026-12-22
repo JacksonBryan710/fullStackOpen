@@ -20,6 +20,14 @@ const Content = (props) => {
     );
 };
 
+const Total = (props) => {
+    return (
+        <p>
+            <b>total of {props.parts[0].exercises + props.parts[1].exercises + props.parts[2].exercises} exercises</b>
+        </p>
+    );
+};
+
 const Course = ({ course }) => {
     return (
         <div>
@@ -28,10 +36,6 @@ const Course = ({ course }) => {
             <Total parts={course.parts} />
         </div>
     );
-};
-
-const Total = (props) => {
-    return <p>Number of exercises {props.parts[0].exercises + props.parts[1].exercises + props.parts[2].exercises}</p>;
 };
 
 const App = () => {
