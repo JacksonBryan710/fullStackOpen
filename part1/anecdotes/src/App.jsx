@@ -28,12 +28,20 @@ const App = () => {
         setVotes(newVotes);
     };
 
+    const maxVotes = Math.max(...votes);
+    const mostVotedAnecdoteIndex = votes.indexOf(maxVotes);
+
     return (
         <div>
+            <h1>Anecdote of the day</h1>
             <p>{anecdotes[selected]}</p>
             <p>has {votes[selected]} votes</p>
             <Button onClick={handleVote} text="vote" />
             <Button onClick={handleNextAnecdote} text="next anecdote" />
+
+            <h1>Anecdote with the most votes</h1>
+            <p>{anecdotes[mostVotedAnecdoteIndex]}</p>
+            <p>has {maxVotes} votes</p>
         </div>
     );
 };
