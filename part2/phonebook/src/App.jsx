@@ -8,6 +8,14 @@ const App = () => {
 
     const addPerson = (event) => {
         event.preventDefault();
+
+        const existingPerson = persons.find((person) => person.name === newName);
+
+        if (existingPerson) {
+            alert(`${newName} is already added to the phonebook`);
+            return;
+        }
+
         const personObject = {
             name: newName,
         };
